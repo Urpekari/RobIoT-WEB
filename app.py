@@ -2,11 +2,6 @@ import re
 from datetime import *
 
 from flask import *
-from flask_mysqldb import MySQL
-
-import env
-# env.py fitxategia EZ DA GITHUBERA IGOKO.
-# .gitignore fitxategi baten bera ekidituko dugu!
 
 from controller.database_controller import database_controller
 from view.insert_path import *
@@ -19,6 +14,8 @@ from view.mapPage import *
 from view.mapinit import *
 from view.mapplan import *
 
+DB_PATH = "database.db"
+
 app = Flask(__name__)
 
 app.config['MYSQL_HOST'] = env.mysql_host_ip
@@ -27,9 +24,7 @@ app.config['MYSQL_PASSWORD'] = env.mysql_password
 app.config['MYSQL_DB'] = env.mysql_db_name
 app.secret_key = 'hackerdeminecraft'
 
-mysql=MySQL(app)
-
-database = database_controller(mysql)
+database = database_controller(DB_PATH)
 
 @app.route("/")
 def index():

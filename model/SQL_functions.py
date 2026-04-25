@@ -1,149 +1,233 @@
 import other.banned_areas as bans
-from multimethod import *
+import sqlite3
 from app import *
-
-# Klase bat badago datuak gordetzen dituena, klasea bidaltzea lehenetsiko dugu
-# Adibidez, droneID edo erabiltzaile izena bidali nahi izatekotan, drone klaseko objektu bat eta erabiltzailea klaseko objektuak lehenetsiko ditugu
 
 class output():
     _instance = None
 
-    def __init__(self,mysql):
-        self.mysql=mysql
+    def __init__(self, DB_PATH):
+        self.DB_PATH = DB_PATH
 
 #######################################################################
-# TAULAK LORTZEKO FUNTZIOA
+# GET WHOLE TABLE
 #######################################################################
 
     def get_whole_table(self,table_name):
-        cur = self.mysql.connection.cursor()
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
         query = "SELECT * FROM {0}".format(table_name)
         cur.execute(query)
         results = cur.fetchall()
-        cur.close()
+        conn.close()
         return results
 
 #######################################################################
-# ID DITARTEKO BILAKETAK
+# FIND FUNCTIONS
 #######################################################################
+
+    def find_admins(self, id):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        cur.execute("SELECT * FORM Admins WHERE idAdmins = %s", (id,))
+        entry = cur.fetchone()
+        conn.close()
+        return entry
+       
+    def find_auth(self, id):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        cur.execute("SELECT * FORM Auth WHERE idAuth = %s", (id,))
+        entry = cur.fetchone()
+        conn.close()
+        return entry
     
-    def find_drone_sentrore(self,id_dron_sents):
-        cur = self.mysql.connection.cursor()
-        cur.execute("SELECT * FROM Drone_Sentsore WHERE idDroneSentsore = %s", (id_dron_sents,))
-        drone_sentsore = cur.fetchone()
-        cur.close()
-        return drone_sentsore
+    def find_drone_sensor(self, id):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        cur.execute("SELECT * FORM Drone_Sensor WHERE idDrone_Sensor = %s", (id,))
+        entry = cur.fetchone()
+        conn.close()
+        return entry
     
-    def find_droneak(self,id_drone):
-        cur = self.mysql.connection.cursor()
-        cur.execute("SELECT * FROM Droneak WHERE idDroneak = %s", (id_drone,))
-        drone = cur.fetchone()
-        cur.close()
-        return drone
+    def find_drones(self, id):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        cur.execute("SELECT * FORM Drones WHERE idDrones = %s", (id,))
+        entry = cur.fetchone()
+        conn.close()
+        return entry
     
-    def find_erabiltzaileak(self,id_erab):
-        cur = self.mysql.connection.cursor()
-        cur.execute("SELECT * FROM Erabiltzaileak WHERE idErabiltzaileak = %s", (id_erab,))
-        erab = cur.fetchone()
-        cur.close()
-        return erab
+    def find_gps_position(self, id):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        cur.execute("SELECT * FORM GPS_position WHERE idGPS_position = %s", (id,))
+        entry = cur.fetchone()
+        conn.close()
+        return entry
     
-    def find_gps_kokapena(self,id_gpsKokap):
-        cur = self.mysql.connection.cursor()
-        cur.execute("SELECT * FROM GPS_kokapena WHERE idGPS_kokapena = %s", (id_gpsKokap,))
-        gpsKokap = cur.fetchone()
-        cur.close()
-        return gpsKokap
+    def find_messages(self, id):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        cur.execute("SELECT * FORM Messages WHERE idMessages = %s", (id,))
+        entry = cur.fetchone()
+        conn.close()
+        return entry
     
-    def find_mezuak(self,id_mezuak):
-        cur = self.mysql.connection.cursor()
-        cur.execute("SELECT * FROM Mezuak WHERE idMezuak = %s", (id_mezuak,))
-        mezu = cur.fetchone()
-        cur.close()
-        return mezu
+    def find_missions(self, id):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        cur.execute("SELECT * FORM Missions WHERE idMissions = %s", (id,))
+        entry = cur.fetchone()
+        conn.close()
+        return entry
     
-    def find_partekatzeak(self,id_partekatze):
-        cur = self.mysql.connection.cursor()
-        cur.execute("SELECT * FROM Partekatzeak WHERE idPartekatzeak = %s", (id_partekatze,))
-        part = cur.fetchone()
-        cur.close()
-        return part
+    def find_sensor_info(self, id):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        cur.execute("SELECT * FORM Sensor_info WHERE idSensor_info = %s", (id,))
+        entry = cur.fetchone()
+        conn.close()
+        return entry
     
-    def find_sentsore_info(self,id_sentsInfo):
-        cur = self.mysql.connection.cursor()
-        cur.execute("SELECT * FROM Sentsore_info WHERE idSentsore_info = %s", (id_sentsInfo,))
-        sentsInfo = cur.fetchone()
-        cur.close()
-        return sentsInfo
+    def find_sensors(self, id):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        cur.execute("SELECT * FORM Sensors WHERE idSensors = %s", (id,))
+        entry = cur.fetchone()
+        conn.close()
+        return entry
     
-    def find_sentsoreak(self,id_sents):
-        cur = self.mysql.connection.cursor()
-        cur.execute("SELECT * FROM Sentsoreak WHERE idSentsoreak = %s", (id_sents,))
-        sents = cur.fetchone()
-        cur.close()
-        return sents
+    def find_shares(self, id):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        cur.execute("SELECT * FORM Shares WHERE idShares = %s", (id,))
+        entry = cur.fetchone()
+        conn.close()
+        return entry
+    
+    def find_users(self, id):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        cur.execute("SELECT * FORM Users WHERE idUsers = %s", (id,))
+        entry = cur.fetchone()
+        conn.close()
+        return entry
+    
+    def find_waypoints(self, id):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        cur.execute("SELECT * FORM Waypoints WHERE idWaypoints = %s", (id,))
+        entry = cur.fetchone()
+        conn.close()
+        return entry
 
 #######################################################################
-# BILAKETA GEHIGARRIAK
+# EXTRA FINDS
 #######################################################################
     
-    def find_erab_w_name(self, name):
-        cur = self.mysql.connection.cursor()
-        cur.execute("SELECT * FROM Erabiltzaileak WHERE Izen = %s", (name,))
-        user = cur.fetchone()
-        cur.close()
-        return user
+    def find_admin_w_user(self, idUser):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        cur.execute("SELECT * FORM Admins WHERE Users_idUsers = %s", (idUser,))
+        entry = cur.fetchone()
+        conn.close()
+        return entry
     
-    def find_erab_w_name_n_pass(self, username, password):
-        cur = self.mysql.connection.cursor()
-        cur.execute("SELECT * FROM Erabiltzaileak WHERE Izen = %s AND Pasahitza = %s", (username, password))
-        user = cur.fetchone()
-        cur.close()
-        return user
+    def find_user_w_username(self, username):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        cur.execute("SELECT * FORM Users WHERE Username = %s", (username,))
+        entry = cur.fetchone()
+        conn.close()
+        return entry
+
+    def find_user_w_username_n_pass(self, username, password):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        cur.execute("SELECT * FORM Users WHERE Username = %s AND Password = %s", (username,password))
+        entry = cur.fetchone()
+        conn.close()
+        return entry
+
+    def find_drone_w_user(self, idUser):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        cur.execute("SELECT * FORM Drones WHERE Users_idUsers = %s", (idUser,))
+        entry = cur.fetchall()
+        conn.close()
+        return entry
     
-    def find_dron_sents_w_drone(self, id_drone):
-        cur = self.mysql.connection.cursor()
-        cur.execute("SELECT * FROM Drone_Sentsore WHERE Droneak_idDroneak = %s", (id_drone,))
-        drone_sentsore = cur.fetchall()
-        cur.close()
-        return drone_sentsore
+    def find_share_w_user(self, idUser):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        cur.execute("SELECT * FORM Shares WHERE Users_idUsers = %s", (idUser,))
+        entry = cur.fetchall()
+        conn.close()
+        return entry
     
-    def find_drone_w_izen_mota_desk(self, izen, mota, desk):
-        cur = self.mysql.connection.cursor()
-        cur.execute("SELECT * FROM Droneak WHERE Izena=%s AND Mota=%s AND Deskribapena=%s", (izen, mota, desk))
-        user = cur.fetchall()
-        cur.close()
-        return user[-1]
+    def find_share_w_drone(self, idDrone):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        cur.execute("SELECT * FORM Shares WHERE Drones_idDrones = %s", (idDrone,))
+        entry = cur.fetchall()
+        conn.close()
+        return entry
+
+    def find_missions_w_drone(self, idDrone):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        cur.execute("SELECT * FORM Missions WHERE Drones_idDrones = %s", (idDrone,))
+        entry = cur.fetchall()
+        conn.close()
+        return entry
     
-    def find_partekatzeak_w_drone(self, id_drone):
-        cur = self.mysql.connection.cursor()
-        cur.execute("SELECT * FROM Partekatzeak WHERE Droneak_idDroneak = %s", (id_drone,))
-        partekatze = cur.fetchall()
-        cur.close()
-        return partekatze
+    def find_waypoint_w_mission(self, idMission):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        cur.execute("SELECT * FORM Waypoints WHERE Missions_idMissions = %s", (idMission,))
+        entry = cur.fetchall()
+        conn.close()
+        return entry
+
+    def find_drone_sens_w_drone(self, idDrone):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        cur.execute("SELECT * FORM Drone_Sensor WHERE Drones_idDrones = %s", (idDrone,))
+        entry = cur.fetchall()
+        conn.close()
+        return entry
     
-    def find_partekatzeak_w_erab(self, id_erab):
-        cur = self.mysql.connection.cursor()
-        cur.execute("SELECT * FROM Partekatzeak WHERE Erabiltzaileak_idErabiltzaileak = %s", (id_erab,))
-        partekatze = cur.fetchall()
-        cur.close()
-        return partekatze
+    def find_drone_sens_w_sens(self, idSensor):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        cur.execute("SELECT * FORM Drone_Sensor WHERE Sensors_idSensors = %s", (idSensor,))
+        entry = cur.fetchall()
+        conn.close()
+        return entry
+
+    def find_GPS_pos_w_drone(self, idDrone):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        cur.execute("SELECT * FORM GPS_position WHERE Drones_idDrones = %s", (idDrone,))
+        entry = cur.fetchall()
+        conn.close()
+        return entry
     
-    def find_GPS_kokapen_w_drone(self, id_drone):
-        cur = self.mysql.connection.cursor()
-        query = ("SELECT * FROM GPS_kokapena WHERE Droneak_idDroneak = %s")
-        cur.execute(query,(id_drone,))
-        gps = cur.fetchall()
-        cur.close()
-        return gps
+    def find_messages_w_drone(self, idDrone):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        cur.execute("SELECT * FORM Messages WHERE Drones_idDrones = %s", (idDrone,))
+        entry = cur.fetchall()
+        conn.close()
+        return entry
     
-    def find_drone_jabe_w_drone(self, id_drone):
-        cur = self.mysql.connection.cursor()
-        query = ("SELECT * FROM Partekatzeak WHERE Droneak_idDroneak = %s AND Baimenak_idBaimenak = %s")
-        cur.execute(query,(id_drone,"Jabea"))
-        jabe = cur.fetchone()
-        cur.close()
-        return jabe
+    def find_sens_info_w_drone_sens(self, idDrone_sensor):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        cur.execute("SELECT * FORM Sensor_Info WHERE Drone_Sensor_idDrone_Sensor = %s", (idDrone_sensor,))
+        entry = cur.fetchall()
+        conn.close()
+        return entry
     
 #######################################################################
 # MAPA BETETZEKO INFORMAZIOA
@@ -169,88 +253,149 @@ class output():
 class input():
     _instance = None
 
-    def __init__(self,mysql):
-        self.mysql=mysql
+    def __init__(self, DB_PATH):
+        self.DB_PATH = DB_PATH
 
-    def insert_Drone_Sentsore(self,ezizen,id_drone,id_sents):
-        cur = self.mysql.connection.cursor()
-        query = "INSERT INTO Drone_Sentsore (Ezizena,Droneak_idDroneak,Sentsoreak_idSentsoreak) VALUES (%s,%s,%s)"
-        cur.execute(query,(ezizen,id_drone,id_sents))
-        self.mysql.connection.commit()
-        cur.close()
+#######################################################################
+# INSERT FUNCTIONS
+#######################################################################
 
-    def insert_Droneak(self,izena,mota,deskribapena):
-        cur = self.mysql.connection.cursor()
-        query = "INSERT INTO Droneak (Izena,Mota,Deskribapena) VALUES (%s,%s,%s)"
-        cur.execute(query,(izena,mota,deskribapena))
-        self.mysql.connection.commit()
-        cur.close()
-
-    def insert_Erabiltzaileak(self,izena, abizena, pasahitza, email, dokumentuak):
-        try:
-            cursor = self.mysql.connection.cursor()
-            query = "INSERT INTO Erabiltzaileak (Izen, Abizena, Pasahitza, Email, Hegan_egiteko_baimena) VALUES (%s, %s, %s, %s, %s)"
-            cursor.execute(query, (izena, abizena, pasahitza, email, dokumentuak))
-            self.mysql.connection.commit()
-            return True
-        except Exception as e:
-            print("Error:", e)
-            return False
-        finally:
-            cursor.close()
-
-    def insert_GPS_kokapena(self,id_drone,lng,ltd,alt,hdg,timestamp,noranzkoa):
-        cur = self.mysql.connection.cursor()
-        query = "INSERT INTO GPS_kokapena (Droneak_idDroneak,Longitude,Latitude,Altitude,Heading,Timestamp,Noranzkoa) VALUES (%s,%s,%s,%s,%s,%s,%s)" 
-        cur.execute(query,(id_drone,lng,ltd,alt,hdg,timestamp,noranzkoa))
-        self.mysql.connection.commit()
-        cur.close()
-
-    def update_GPS_kokapena(self,gps_id):
-        cur = self.mysql.connection.cursor()
-        query = "UPDATE GPS_kokapena SET Noranzkoa = %s WHERE idGPS_kokapena = %s"
-        print(f"Executing query: {query} with params: {('UPP', gps_id)}")
-        cur.execute(query,("UPP", gps_id))
-        self.mysql.connection.commit()
-        cur.close()
-
-    def insert_Mezuak(self,id_drone,edukia,timestamp,noranzkoa):
-        cur = self.mysql.connection.cursor()
-        query = "INSERT INTO Mezuak (Droneak_idDroneak,Eduikia,Timestamp,Noranzkoa) VALUES (%s,%s,%s,%s)"
-        cur.execute(query,(id_drone,edukia,timestamp,noranzkoa))
-        self.mysql.connection.commit()
-        cur.close()
-
-    def insert_Partekatzeak(self, erab_id, drone_id, baimena):
-        cur = self.mysql.connection.cursor()
-        query = "INSERT INTO Partekatzeak (Erabiltzaileak_idErabiltzaileak,Droneak_idDroneak,Baimenak_idBaimenak) VALUES (%s,%s,%s)"
-        cur.execute(query,(erab_id, drone_id, baimena))
-        self.mysql.connection.commit()
-        cur.close()
-
-    def insert_Sentsore_info(self,id_drone_sents,balioa,timestamp):
-        cur = self.mysql.connection.cursor()
-        query = "INSERT INTO Sentsore_info (Dronea_Sentsore_idDroneSentsore,Balioa,Timestamp) VALUES (%s,%s,%s)"
-        cur.execute(query,(id_drone_sents,balioa,timestamp))
-        self.mysql.connection.commit()
-        cur.close()
-
-    def insert_Sentsoreak(self,izena,mota,deskribapena):
-        try:
-            cur = self.mysql.connection.cursor()
-            query = "INSERT INTO Sentsoreak (Izena,Mota,Deskribapena) VALUES (%s,%s,%s)"
-            cur.execute(query,(izena,mota,deskribapena))
-            self.mysql.connection.commit()
-            return True
-        except Exception as e:
-            print("Error:", e)
-            return False
-        finally:
-            cur.close()
+    def insert_admins(self, idUser):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        query = "INSERT INTO Admins (Users_idUsers) VALUES (%s)"
+        cur.execute(query,(idUser,))
+        conn.commit()
+        conn.close()
     
-    def update_Droneak(self,izena,mota,deskribapena,id):
-        cur = self.mysql.connection.cursor()
-        query = "UPDATE Droneak SET Izena=%s, Mota=%s, Deskribapena=%s WHERE idDroneak=%s"
-        cur.execute(query,(izena,mota,deskribapena,id))
-        self.mysql.connection.commit()
-        cur.close()
+    def insert_auth(self, id):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        query = "INSERT INTO Auth (idAuth) VALUES (%s)"
+        cur.execute(query,(id,))
+        conn.commit()
+        conn.close()
+    
+    def insert_drone_sensor(self, idDrone, idSensor, nickname, quantity):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        query = "INSERT INTO Drone_Sensor (Drones_idDrones, Sensors_idSensors, Nickname, Quantity) VALUES (%s,%s,%s,%s)"
+        cur.execute(query,(idDrone, idSensor, nickname, quantity))
+        conn.commit()
+        conn.close()
+    
+    def insert_drones(self, name, type, idUser, description):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        query = "INSERT INTO Drones (Name, Type, Users_idUsers, Description) VALUES (%s,%s,%s,%s)"
+        cur.execute(query,(name, type, idUser, description))
+        conn.commit()
+        conn.close()
+    
+    def insert_gps_position(self, idDrone, longitude, latitude, altitude, heading, roll, pitch, timestamp):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        query = "INSERT INTO GPS_position (Drones_idDrones, Longitude, Latitude, Altitude, Heading, Roll, Pitch, TimeStamp) VALUES (%s,%s,%s,%s,%s,%s,%s,%s)"
+        cur.execute(query,(idDrone, longitude, latitude, altitude, heading, roll, pitch, timestamp))
+        conn.commit()
+        conn.close()
+    
+    def insert_messages(self, idDrone, content, timestamp):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        query = "INSERT INTO Messages (Drones_idDrones, Content, TimeStamp) VALUES (%s,%s,%s)"
+        cur.execute(query,(idDrone, content, timestamp))
+        conn.commit()
+        conn.close()
+    
+    def insert_missions(self, idDrone, name, start, end):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        query = "INSERT INTO Missions (Drones_idDrones, Name, Start, End) VALUES (%s,%s,%s,%s)"
+        cur.execute(query,(idDrone, name, start, end))
+        conn.commit()
+        conn.close()
+    
+    def insert_sensor_info(self, idDrone_Sensor, value, timestamp):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        query = "INSERT INTO Sensor_Info (Drone_Sensor_idDrone_Sensor, Value, TimeStamp) VALUES (%s,%s,%s)"
+        cur.execute(query,(idDrone_Sensor, value, timestamp))
+        conn.commit()
+        conn.close()
+    
+    def insert_sensors(self, name, type, description):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        query = "INSERT INTO Sensors (Name, Type, Description) VALUES (%s,%s,%s)"
+        cur.execute(query,(name, type, description))
+        conn.commit()
+        conn.close()
+    
+    def insert_shares(self, idUser, idAuth, idDrone):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        query = "INSERT INTO Shares (Users_idUsers, Auth_idAuth, Droneak_idDroneak) VALUES (%s,%s,%s)"
+        cur.execute(query,(idUser, idAuth, idDrone))
+        conn.commit()
+        conn.close()
+    
+    def insert_users(self, username, password, name, email):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        query = "INSERT INTO Users (Username, Password, Name, Email) VALUES (%s,%s,%s,%s)"
+        cur.execute(query,(username, password, name, email))
+        conn.commit()
+        conn.close()
+    
+    def insert_waypoints(self, idMission, longitude, latitude, altitude, radius, status):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        query = "INSERT INTO Waypoints (Missions_idMissions, Longitude, Latitude, Altitude, Radius, Status) VALUES (%s,%s,%s,%s,%s,%s)"
+        cur.execute(query,(idMission, longitude, latitude, altitude, radius, status))
+        conn.commit()
+        conn.close()
+
+#######################################################################
+# UPDATE FUNCTIONS
+#######################################################################
+
+    def update_users(self, id, username, password, name, email):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        query = "UPDATE Users SET Username = %s, Password = %s, Name = %s, Email = %s WHERE idUsers = %s"
+        cur.execute(query,(username, password, name, email, id))
+        conn.commit()
+        conn.close()
+    
+    def update_drones(self, id, name, type, idUser, description):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        query = "UPDATE Drones SET Name = %s, Type = %s, Users_idUsers = %s, Description = %s WHERE idDrones = %s"
+        cur.execute(query,(name, type, idUser, description, id))
+        conn.commit()
+        conn.close()
+
+    def update_sensors(self, id, name, type, description):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        query = "UPDATE Sensors SET Name = %s, Type = %s, Description = %s WHERE idSensors = %s"
+        cur.execute(query,(name, type, description, id))
+        conn.commit()
+        conn.close()
+
+    def update_drone_sensor(self, id, idDrone, idSensor, nickname, quantity):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        query = "UPDATE Sensors SET Drones_idDrones = %s, Sensors_idSensors = %s, Nickname = %s, Quantity = %s WHERE idDrone_Sensor = %s"
+        cur.execute(query,(idDrone, idSensor, nickname, quantity, id))
+        conn.commit()
+        conn.close()
+    
+    def update_waypoint(self, id, idMission, longitude, latitude, altitude, radius, status):
+        conn = sqlite3(self.DB_PATH)
+        cur = conn.cursor()
+        query = "UPDATE Sensors SET Missions_idMissions = %s, Longitude = %s, Latitude = %s, Altitude = %s, Radius = %s, Status = %s  WHERE idDrone_Sensor = %s"
+        cur.execute(query,(idMission, longitude, latitude, altitude, radius, status, id))
+        conn.commit()
+        conn.close()
